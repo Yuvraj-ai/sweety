@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Droplets } from 'lucide-react';
+import { Droplets, Moon, Sun } from 'lucide-react';
 import { api } from '../api/client.js';
 
-export function AuthForm({ onAuthSuccess }) {
+export function AuthForm({ onAuthSuccess, theme, onToggleTheme }) {
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -51,16 +51,28 @@ export function AuthForm({ onAuthSuccess }) {
   return (
     <div className="auth-page">
       <div className="card auth-card">
-        <div className="brand" style={{ marginBottom: 16 }}>
-          <span className="brand-badge">
-            <Droplets size={18} />
-          </span>
-          <div>
-            <div>Sweety</div>
-            <div style={{ fontSize: '0.78rem', fontWeight: 400, color: 'var(--text-muted)' }}>
-              Blood Glucose Tracker
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+          <div className="brand">
+            <span className="brand-badge">
+              <Droplets size={18} />
+            </span>
+            <div>
+              <div>Sweety</div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 400, color: 'var(--text-muted)' }}>
+                Blood Glucose Tracker
+              </div>
             </div>
           </div>
+          {onToggleTheme && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              onClick={onToggleTheme}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+          )}
         </div>
 
         <div className="auth-tabs" role="tablist">

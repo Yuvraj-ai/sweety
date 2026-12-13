@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Calendar, Droplets, LogOut } from 'lucide-react';
+import { Calendar, Droplets, LogOut, Moon, Sun } from 'lucide-react';
 import {
   api,
   clearStoredAuth,
@@ -7,6 +7,7 @@ import {
   setStoredAuth,
 } from './api/client.js';
 import { getTodayDateString } from './utils/dates.js';
+import { applyTheme, getInitialTheme } from './utils/theme.js';
 import { AuthForm } from './components/AuthForm.jsx';
 import { ReportCards } from './components/ReportCards.jsx';
 import { ReadingForm } from './components/ReadingForm.jsx';
@@ -15,6 +16,7 @@ import { GlucoseChart } from './components/GlucoseChart.jsx';
 import { ReadingsHistory } from './components/ReadingsHistory.jsx';
 
 export default function App() {
+  const [theme, setTheme] = useState(() => getInitialTheme());
   const [auth, setAuth] = useState(() => getStoredAuth());
   const [selectedDate, setSelectedDate] = useState(() => getTodayDateString());
   const [reports, setReports] = useState(null);
@@ -23,6 +25,14 @@ export default function App() {
   const [editingReading, setEditingReading] = useState(null);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState('');
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const handleLogout = useCallback(() => {
     clearStoredAuth();
@@ -86,7 +96,13 @@ export default function App() {
   }
 
   if (!auth.token) {
-    return <AuthForm onAuthSuccess={handleAuthSuccess} />;
+    return (
+      <AuthForm
+        onAuthSuccess={handleAuthSuccess}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
   }
 
   const today = getTodayDateString();
@@ -103,6 +119,14 @@ export default function App() {
           </div>
 
           <div className="topbar-user">
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              onClick={toggleTheme}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
             <span>Hi, {auth.user?.name}</span>
             <button type="button" className="btn btn-secondary btn-sm" onClick={handleLogout}>
               <LogOut size={14} />

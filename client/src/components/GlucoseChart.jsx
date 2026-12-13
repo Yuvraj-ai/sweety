@@ -30,10 +30,16 @@ export function GlucoseChart({ chartSeries = [] }) {
         <div style={{ width: '100%', height: 260 }}>
           <ResponsiveContainer>
             <LineChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="shortDate" stroke="#64748b" fontSize={12} />
-              <YAxis domain={['auto', 'auto']} stroke="#64748b" fontSize={12} unit=" mg/dl" width={72} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+              <XAxis dataKey="shortDate" stroke="var(--text-muted)" fontSize={12} />
+              <YAxis domain={['auto', 'auto']} stroke="var(--text-muted)" fontSize={12} unit=" mg/dl" width={72} />
               <Tooltip
+                contentStyle={{
+                  backgroundColor: 'var(--surface)',
+                  borderColor: 'var(--border)',
+                  borderRadius: 8,
+                  color: 'var(--text)',
+                }}
                 labelFormatter={(_label, payload) =>
                   payload?.[0]?.payload?.date
                     ? formatDisplayDate(payload[0].payload.date)
