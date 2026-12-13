@@ -43,7 +43,7 @@ Sweety is a full-stack blood glucose tracking web application built with **Node.
 ### 1. Clone and configure environment
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Yuvraj-ai/sweety.git
 cd sweety
 cp .env.example server/.env
 ```
